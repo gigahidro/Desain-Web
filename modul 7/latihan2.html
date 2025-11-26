@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jam</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+      }
+      #box-jam {
+        border: 1px solid #ccc;
+        width: 350px;
+        margin: 0 auto;
+        padding: 30px 0;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      #tanggal-sekarang {
+        font-size: 1.5em;
+        margin-bottom: 5px;
+      }
+      #jam-digital {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      #toggle-jam {
+        padding: 8px 20px;
+        font-size: 1em;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box-jam">
+      <div id="tanggal-sekarang">Hari, Tgl Bulan Tahun</div>
+      <div id="jam-digital">--:--:--</div>
+
+      <button id="toggle-jam">START/STOP</button>
+    </div>
+
+    <script type="text/javascript">
+      $(document).ready(function () {
+        var intervalId;
+        var isRunning = false;
+
+        const days = [
+          "Minggu",
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis",
+          "Jumat",
+          "Sabtu",
+        ];
+        const months = [
+          "Januari",
+          "Februari",
+          "Maret",
+          "April",
+          "Mei",
+          "Juni",
+          "Juli",
+          "Agustus",
+          "September",
+          "Oktober",
+          "November",
+          "Desember",
+        ];
+
+        function pad(number) {
+          return number < 10 ? "0" + number : number;
+        }
+
+        function updateJam() {
+          var date = new Date();
+
+          var jam = pad(date.getHours());
+          var menit = pad(date.getMinutes());
+          var detik = pad(date.getSeconds());
+          var waktu_saat_ini = jam + ":" + menit + ":" + detik;
+
+          var hari = days[date.getDay()];
+          var tgl = date.getDate();
+          var bulan = months[date.getMonth()];
+          var tahun = date.getFullYear();
+          var tanggal_lengkap = hari + ", " + tgl + " " + bulan + " " + tahun;
+
+          $("#tanggal-sekarang").html(tanggal_lengkap);
+          $("#jam-digital").html(waktu_saat_ini);
+        }
+
+        $("#toggle-jam").click(function () {
+          var $button = $(this);
+
+          if (!isRunning) {
+            // START
+            updateJam();
+            intervalId = setInterval(updateJam, 1000);
+            isRunning = true;
+
+            $button.text("START/STOP");
+          } else {
+            // STOP
+            clearInterval(intervalId);
+            isRunning = false;
+            $button.text("START/STOP");
+            $("#tanggal-sekarang").html("Hari, Tgl Bulan Tahun");
+            $("#jam-digital").html("--:--:--");
+          }
+        });
+
+        $("#tanggal-sekarang").html("Hari, Tgl Bulan Tahun");
+        $("#jam-digital").html("--:--:--");
+      });
+    </script>
+  </body>
+</html>

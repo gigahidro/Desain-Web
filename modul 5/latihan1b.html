@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Menggunakan media Query CSS3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      .smartphone {
+        display: none;
+      }
+
+      .logo-uns {
+        display: none;
+      }
+
+      @media only screen and (max-width: 428px) {
+        body {
+          background-color: yellow;
+        }
+        .smartphone {
+          display: block;
+        }
+      }
+
+      @media only screen and (min-width: 1025px) {
+        .logo-uns {
+          display: block;
+          margin: 20px auto;
+          width: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="images/Logo UNS.png" alt="Logo UNS" class="logo-uns" />
+
+    <h3>Menggunakan Media Query CSS 3</h3>
+    <div class="smartphone">
+      <h2>Terdeteksi ukuran smartphone</h2>
+    </div>
+  </body>
+</html>

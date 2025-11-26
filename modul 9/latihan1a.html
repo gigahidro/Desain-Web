@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Storage - Latihan 1</title>
+  </head>
+  <body>
+    <center>
+      <h1 id="namaMember">Selamat Datang, Member!</h1>
+      <button onclick="gantiNama(event)">Masukkan Nama</button>
+      <button onclick="hapusNama()">Hapus Nama</button>
+    </center>
+
+    <script type="text/javascript">
+      const namaMemberElement = document.getElementById("namaMember");
+
+      function cekNamaTersimpan() {
+        const namaTersimpan = localStorage.getItem("nama");
+
+        if (namaTersimpan) {
+          namaMemberElement.innerHTML = "Halo, " + namaTersimpan;
+        } else {
+          namaMemberElement.innerHTML = "Selamat Datang, Member!";
+        }
+      }
+
+      function gantiNama(e) {
+        let nama = prompt("Masukkan nama Anda:");
+
+        if (nama && nama.trim() !== "") {
+          localStorage.setItem("nama", nama.trim());
+          namaMemberElement.innerHTML = "Halo, " + nama.trim();
+        } else if (nama !== null) {
+          alert("Nama tidak boleh kosong");
+          e.preventDefault();
+        }
+      }
+
+      function hapusNama() {
+        localStorage.removeItem("nama");
+        cekNamaTersimpan();
+        alert("Nama member telah dihapus dari penyimpanan!");
+      }
+      cekNamaTersimpan();
+    </script>
+  </body>
+</html>

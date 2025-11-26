@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Latihan1 Highlight</title>
+    <meta charset="utf-8" />
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+      .highlight {
+        color: red;
+        background-color: yellow;
+        font-weight: bold;
+      }
+      #teks-konten p {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PTIK FKIP UNS</h1>
+
+    <div id="teks-konten"></div>
+
+    <button id="toggle-btn">Highlight Paragraf</button>
+
+    <script type="text/javascript">
+      const ORIGINAL_TEXT =
+        "The Faculty of Teacher Training and Education, Sebelas Maret University, Surakarta is an Educational Personnel Education Institution (LPTK) which has 24 study programs in 6 majors. Each study program has its own characteristics in producing superior, strong and intelligent educational staff. The Informatics and Computer Technology Education (PTIK) study program is planned to take shelter in the management of the Engineering and Vocational Education (PTK) department. This placement revises our previous statement, where the PTIK study program is under the P.MIPA department. PTIK is a study program that will produce graduates who are prioritized to teach in vocational/vocational programs. So, it would be better if PTIK was under the PTK department which oversees vocational programs such as Building Engineering Education, and Mechanical Engineering Education. To meet the needs of lecturers in the field of information technology that cannot be met by the PTK department, PTIK will conduct resource sharing with the mathematics study program.";
+
+      const PHRASES_TO_HIGHLIGHT = [
+        "Faculty of Teacher Training and Education, Sebelas Maret University",
+        "Educational Personnel Education Institution (LPTK)",
+        "superior, strong and intelligent educational staff",
+        "Informatics and Computer Technology Education (PTIK)",
+        "Engineering and Vocational Education (PTK)",
+        "prioritized to teach in vocational/vocational programs",
+        "Building Engineering Education",
+        "Mechanical Engineering Education",
+        "resource sharing with the mathematics study program",
+        "PTIK study program",
+      ];
+
+      function toggleHighlightJQuery() {
+        const $kontenDiv = $("#teks-konten");
+        let currentHTML = $kontenDiv.html();
+        const tagClass = "highlight";
+        const isHighlighted = $kontenDiv.find(`.${tagClass}`).length > 0;
+
+        if (isHighlighted) {
+          $kontenDiv.html(`<p>${ORIGINAL_TEXT.trim()}</p>`);
+        } else {
+          let newHTML = ORIGINAL_TEXT.trim();
+
+          PHRASES_TO_HIGHLIGHT.forEach((phrase) => {
+            const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(escapedPhrase, "g");
+            const replacement = `<span class="${tagClass}">${phrase}</span>`;
+            newHTML = newHTML.replace(regex, replacement);
+          });
+
+          $kontenDiv.html(`<p>${newHTML}</p>`);
+        }
+      }
+
+      $(document).ready(function () {
+        $("#teks-konten").html(`<p>${ORIGINAL_TEXT.trim()}</p>`);
+        $("#toggle-btn").click(function () {
+          toggleHighlightJQuery();
+        });
+      });
+    </script>
+  </body>
+</html>

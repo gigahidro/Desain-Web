@@ -1,0 +1,75 @@
+body {
+  background-color: #004b87;
+  font-family: Arial, sans-serif;
+  color: black;
+  text-align: center;
+  margin: 0;
+  padding-top: 50px;
+}
+
+.container {
+  background-color: #ffa500;
+  padding: 30px;
+  border-radius: 5px;
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto;
+  color: black;
+}
+
+#my-heading {
+  color: #002060;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+#image-toggler {
+  width: 150px;
+  margin: 20px auto;
+  display: block;
+  cursor: pointer;
+  border: none;
+}
+
+#ganti-pengguna-btn {
+  margin: 30px 0 0 0;
+
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+
+  display: inline-block;
+}
+
+h1 {
+  color: #002060;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto;
+  width: 150px;
+}
+
+a {
+  color: #002060;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+ul {
+  padding-left: 20px;
+  text-align: left;
+}
+
+button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+}

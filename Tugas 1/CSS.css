@@ -1,0 +1,17 @@
+/* Tulisan profesional */
+.keren {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #185a9d, #43cea2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+  letter-spacing: 1px;
+  transition: color 0.3s, text-shadow 0.3s, transform 0.3s;
+}
+
+.keren:hover {
+  transform: scale(1.04);
+  text-shadow: 2px 2px 8px rgba(24, 90, 157, 0.2);
+}
